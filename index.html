@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LFS Produções — Produtora Audiovisual Independente</title>
+<meta name="description" content="LFS Produções — produtora audiovisual independente. Gravação de palestras, transmissões ao vivo em alta qualidade, cobertura de jogos, videoclipes e edição profissional." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --bg-soft:#101015;
+    --surface:#14141b;
+    --surface-2:#1b1b24;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.16);
+    --text:#f4f4f7;
+    --muted:#9b9ba8;
+    --muted-2:#6f6f7d;
+    --gold:#d6a94e;
+    --gold-soft:#e7c781;
+    --gold-deep:#a9802f;
+    --radius:18px;
+    --maxw:1180px;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Manrope',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* film grain overlay */
+  body::after{
+    content:"";
+    position:fixed; inset:0; z-index:9999; pointer-events:none;
+    opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .eyebrow{
+    font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;display:inline-flex;align-items:center;gap:.7rem;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .display{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.01em;line-height:.96}
+  .grad-text{
+    background:linear-gradient(120deg,#fff 10%,var(--gold-soft) 55%,var(--gold) 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    transition:background .4s var(--ease),border-color .4s var(--ease),backdrop-filter .4s;
+    border-bottom:1px solid transparent;
+  }
+  header.nav.scrolled{
+    background:rgba(10,10,12,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:.65rem;font-weight:800;letter-spacing:.02em}
+  .brand .logo{
+    width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--gold),var(--gold-deep));
+    box-shadow:0 6px 18px rgba(214,169,78,.32);
+  }
+  .brand .logo svg{width:22px;height:22px}
+  .brand b{font-size:1.12rem}
+  .brand span{color:var(--muted);font-weight:600;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;display:block;margin-top:-2px}
+  nav.links{display:flex;align-items:center;gap:2.1rem}
+  nav.links a{color:var(--muted);font-weight:600;font-size:.92rem;transition:color .25s}
+  nav.links a:hover{color:var(--text)}
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:.92rem;
+    padding:.82rem 1.4rem;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s,background .3s,border-color .3s;
+    cursor:pointer;border:1px solid transparent;white-space:nowrap;
+  }
+  .btn-gold{background:linear-gradient(145deg,var(--gold-soft),var(--gold));color:#1a1306;box-shadow:0 10px 26px rgba(214,169,78,.28)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(214,169,78,.4)}
+  .btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line-strong);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
+  .nav-cta{display:flex;align-items:center;gap:1rem}
+  .menu-toggle{display:none;background:none;border:0;color:var(--text);cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background:
+      linear-gradient(180deg,rgba(10,10,12,.62) 0%,rgba(10,10,12,.82) 55%,var(--bg) 100%),
+      linear-gradient(90deg,rgba(10,10,12,.9) 0%,rgba(10,10,12,.25) 60%),
+      radial-gradient(120% 90% at 75% 15%,rgba(214,169,78,.16),transparent 55%),
+      url("https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1920&q=80");
+    background-size:cover;background-position:center;
+  }
+  .hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 100%,rgba(214,169,78,.05),transparent 70%)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero-content{max-width:760px}
+  .hero h1{font-size:clamp(3.1rem,8.5vw,6.6rem);margin:1.4rem 0 1.3rem;text-transform:uppercase}
+  .hero p.lead{font-size:clamp(1.05rem,2.3vw,1.32rem);color:var(--muted);max-width:600px;margin-bottom:2.4rem}
+  .hero p.lead b{color:var(--text);font-weight:700}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+  .scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted-2);display:flex;flex-direction:column;align-items:center;gap:.5rem;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase}
+  .scroll-hint .mouse{width:24px;height:38px;border:1.5px solid var(--line-strong);border-radius:14px;position:relative}
+  .scroll-hint .mouse::after{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:3px;height:7px;border-radius:2px;background:var(--gold);animation:scrolly 1.6s var(--ease) infinite}
+  @keyframes scrolly{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}80%{opacity:0;transform:translate(-50%,11px)}100%{opacity:0}}
+
+  .stats-row{display:flex;flex-wrap:wrap;gap:2.6rem;margin-top:3.2rem;padding-top:2.2rem;border-top:1px solid var(--line)}
+  .stat .n{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;line-height:1;color:var(--gold-soft)}
+  .stat .l{font-size:.82rem;color:var(--muted);letter-spacing:.04em;margin-top:.3rem}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{position:relative;padding:120px 0}
+  .sec-head{max-width:680px;margin-bottom:64px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head.center .eyebrow::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .sec-head h2{font-size:clamp(2.3rem,5vw,3.7rem);text-transform:uppercase;margin:1.1rem 0 1.1rem}
+  .sec-head p{color:var(--muted);font-size:1.06rem}
+
+  /* ---------- ABOUT ---------- */
+  .about{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .about-text h2{font-size:clamp(2.1rem,4.6vw,3.2rem);text-transform:uppercase;margin:1.1rem 0 1.4rem}
+  .about-text p{color:var(--muted);font-size:1.06rem;margin-bottom:1.2rem}
+  .about-text p b{color:var(--text);font-weight:700}
+  .about-visual{position:relative;aspect-ratio:4/4.4;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .about-visual .photo{position:absolute;inset:0;background:
+      linear-gradient(180deg,rgba(10,10,12,.15),rgba(10,10,12,.78)),
+      url("https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80");
+    background-size:cover;background-position:center;transition:transform 1.1s var(--ease)}
+  .about-visual:hover .photo{transform:scale(1.06)}
+  .about-visual .tag{position:absolute;left:22px;bottom:22px;z-index:2;background:rgba(10,10,12,.6);backdrop-filter:blur(8px);border:1px solid var(--line-strong);border-radius:12px;padding:.7rem 1.05rem;font-size:.82rem;color:var(--text);display:flex;align-items:center;gap:.6rem}
+  .about-visual .tag .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(214,169,78,.2)}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc{
+    background:linear-gradient(180deg,var(--surface),var(--bg-soft));
+    border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px 32px;
+    position:relative;overflow:hidden;transition:transform .5s var(--ease),border-color .5s,box-shadow .5s;
+  }
+  .svc::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+  .svc:hover{transform:translateY(-6px);border-color:var(--line-strong);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+  .svc:hover::before{transform:scaleX(1)}
+  .svc .ic{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;margin-bottom:22px;background:radial-gradient(120% 120% at 30% 20%,rgba(214,169,78,.22),rgba(214,169,78,.05));border:1px solid rgba(214,169,78,.28)}
+  .svc .ic svg{width:28px;height:28px;stroke:var(--gold-soft)}
+  .svc h3{font-size:1.28rem;font-weight:800;margin-bottom:.6rem;letter-spacing:.01em}
+  .svc p{color:var(--muted);font-size:.97rem}
+  .svc .num{position:absolute;top:24px;right:26px;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:rgba(255,255,255,.08)}
+  .svc.wide{grid-column:span 1}
+
+  /* ---------- DIFERENCIAIS ---------- */
+  .why{background:linear-gradient(180deg,var(--bg),var(--bg-soft),var(--bg))}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .why-card{padding:30px 26px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.015);transition:background .4s,border-color .4s}
+  .why-card:hover{background:rgba(214,169,78,.04);border-color:rgba(214,169,78,.25)}
+  .why-card .ic{width:46px;height:46px;margin-bottom:18px;display:grid;place-items:center;border-radius:12px;background:rgba(214,169,78,.1)}
+  .why-card .ic svg{width:24px;height:24px;stroke:var(--gold-soft)}
+  .why-card h4{font-size:1.08rem;font-weight:800;margin-bottom:.4rem}
+  .why-card p{font-size:.92rem;color:var(--muted)}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:16px}
+  .tile{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background-color:#13131a;background-image:radial-gradient(120% 120% at 30% 10%,rgba(214,169,78,.1),transparent 60%);background-size:cover;background-position:center}
+  .tile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.05),rgba(10,10,12,.85));transition:opacity .5s}
+  .tile::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 120% at 50% 120%,rgba(214,169,78,.18),transparent 60%);opacity:0;transition:opacity .5s}
+  .tile:hover::after{opacity:1}
+  .tile .cap{position:absolute;left:18px;bottom:16px;z-index:2;transition:transform .5s var(--ease)}
+  .tile .cap .k{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+  .tile .cap .t{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;line-height:1}
+  .tile:hover .cap{transform:translateY(-4px)}
+  .tile.big{grid-column:span 2;grid-row:span 2}
+  .tile.tall{grid-row:span 2}
+  .t1{background-image:url("https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80"),linear-gradient(140deg,#242a3a,#0e0e14)}
+  .t2{background-image:url("https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=900&q=80"),linear-gradient(140deg,#2a2333,#0e0e14)}
+  .t3{background-image:url("https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80"),linear-gradient(140deg,#33291f,#0e0e14)}
+  .t4{background-image:url("https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=80"),linear-gradient(140deg,#1f3330,#0e0e14)}
+  .t5{background-image:url("https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80"),linear-gradient(140deg,#2e2630,#0e0e14)}
+  .t6{background-image:url("https://images.unsplash.com/photo-1620207418302-439b387441b0?auto=format&fit=crop&w=1200&q=80"),linear-gradient(140deg,#202a3a,#0e0e14)}
+
+  /* ---------- CTA / CONTACT ---------- */
+  .contact{position:relative;overflow:hidden}
+  .contact-bg{position:absolute;inset:0;z-index:0;background:
+      linear-gradient(180deg,var(--bg),rgba(10,10,12,.86)),
+      radial-gradient(90% 120% at 80% 10%,rgba(214,169,78,.16),transparent 55%),
+      url("https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1920&q=80");
+    background-size:cover;background-position:center}
+  .contact .wrap{position:relative;z-index:2}
+  .contact-card{
+    background:linear-gradient(180deg,rgba(20,20,27,.92),rgba(14,14,19,.96));
+    border:1px solid var(--line-strong);border-radius:26px;padding:64px 56px;
+    backdrop-filter:blur(10px);box-shadow:0 40px 90px rgba(0,0,0,.5);
+    display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;
+  }
+  .contact-card h2{font-size:clamp(2.2rem,4.6vw,3.4rem);text-transform:uppercase;margin:1rem 0 1.1rem}
+  .contact-card .lead{color:var(--muted);font-size:1.05rem;margin-bottom:2rem;max-width:440px}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:.9rem}
+  .contact-list{display:flex;flex-direction:column;gap:14px}
+  .c-item{display:flex;align-items:center;gap:18px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02);transition:transform .4s var(--ease),border-color .4s,background .4s}
+  .c-item:hover{transform:translateX(6px);border-color:rgba(214,169,78,.32);background:rgba(214,169,78,.04)}
+  .c-item .ic{flex:none;width:50px;height:50px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(214,169,78,.16),rgba(214,169,78,.04));border:1px solid rgba(214,169,78,.25)}
+  .c-item .ic svg{width:24px;height:24px;stroke:var(--gold-soft)}
+  .c-item .k{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);font-weight:700}
+  .c-item .v{font-size:1.06rem;font-weight:700;color:var(--text);word-break:break-word}
+  .c-item .v small{display:block;color:var(--muted);font-weight:500;font-size:.82rem;margin-top:2px}
+
+  .btn-wa{background:linear-gradient(145deg,#2ee06a,#1faf54);color:#04230f;box-shadow:0 10px 26px rgba(31,175,84,.3)}
+  .btn-wa:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(31,175,84,.42)}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);padding:48px 0 40px;background:var(--bg)}
+  .foot-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+  .foot-inner .brand b{font-size:1rem}
+  footer .made{color:var(--muted-2);font-size:.86rem}
+  footer .foot-links{display:flex;gap:1.6rem}
+  footer .foot-links a{color:var(--muted);font-size:.9rem;transition:color .25s}
+  footer .foot-links a:hover{color:var(--gold-soft)}
+
+  /* ---------- REVEAL ANIM ---------- */
+  .reveal{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .js .reveal{opacity:0;transform:translateY(26px)}
+  .js .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:980px){
+    .about{grid-template-columns:1fr;gap:40px}
+    .about-visual{aspect-ratio:16/11;order:-1}
+    .services-grid{grid-template-columns:repeat(2,1fr)}
+    .why-grid{grid-template-columns:repeat(2,1fr)}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+    .tile.big{grid-column:span 2;grid-row:span 1}
+    .contact-card{grid-template-columns:1fr;padding:44px 32px;gap:38px}
+  }
+  @media(max-width:680px){
+    nav.links,.nav-cta .btn{display:none}
+    .menu-toggle{display:grid;place-items:center}
+    .wrap{padding:0 20px}
+    section{padding:84px 0}
+    .hero{padding:110px 0 70px}
+    .services-grid{grid-template-columns:1fr}
+    .why-grid{grid-template-columns:1fr}
+    .gallery-grid{grid-template-columns:1fr;grid-auto-rows:170px}
+    .tile.big,.tile.tall{grid-column:span 1;grid-row:span 1}
+    .stats-row{gap:1.6rem}
+    .stat .n{font-size:2.1rem}
+    .scroll-hint{display:none}
+  }
+  /* mobile menu */
+  .mobile-menu{position:fixed;inset:0;z-index:190;background:rgba(8,8,11,.97);backdrop-filter:blur(8px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--text);letter-spacing:.02em}
+  .mobile-menu a:hover{color:var(--gold-soft)}
+  .mobile-menu .btn{font-family:'Manrope',sans-serif;font-size:1rem;margin-top:1rem}
+  .mclose{position:absolute;top:24px;right:24px;background:none;border:0;color:var(--text);cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h7A2.5 2.5 0 0 1 15 7.5v9A2.5 2.5 0 0 1 12.5 19h-7A2.5 2.5 0 0 1 3 16.5v-9Z" fill="#1a1306"/><path d="m15 10 5-3v10l-5-3" fill="#1a1306"/></svg>
+      </span>
+      <span><b>LFS</b><span>Produções</span></span>
+    </a>
+    <nav class="links">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://wa.me/5585989299602?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20LFS%20Produ%C3%A7%C3%B5es%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" class="btn btn-gold">Solicitar orçamento</a>
+      <button class="menu-toggle" id="open" aria-label="Abrir menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div class="mobile-menu" id="mobile">
+  <button class="mclose" id="close" aria-label="Fechar menu"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <a href="#sobre" class="mlink">Sobre</a>
+  <a href="#servicos" class="mlink">Serviços</a>
+  <a href="#diferenciais" class="mlink">Diferenciais</a>
+  <a href="#galeria" class="mlink">Galeria</a>
+  <a href="#contato" class="mlink">Contato</a>
+  <a href="https://wa.me/5585989299602" target="_blank" rel="noopener" class="btn btn-gold mlink">Falar no WhatsApp</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="eyebrow reveal">Produtora audiovisual independente</span>
+      <h1 class="display reveal d1">Imagem de <span class="grad-text">alta performance</span> para a sua marca</h1>
+      <p class="lead reveal d2">Da captação à finalização: <b>palestras, transmissões ao vivo, cobertura de jogos, videoclipes e edição</b> — tudo com a mais alta qualidade de imagem.</p>
+      <div class="hero-actions reveal d3">
+        <a href="https://wa.me/5585989299602?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20LFS%20Produ%C3%A7%C3%B5es%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" class="btn btn-gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.523 5.26l-.999 3.648 3.965-1.607z"/></svg>
+          Solicitar orçamento
+        </a>
+        <a href="#servicos" class="btn btn-ghost">Ver serviços</a>
+      </div>
+      <div class="stats-row reveal d4">
+        <div class="stat"><div class="n">4K</div><div class="l">Ultra HD / Full HD</div></div>
+        <div class="stat"><div class="n">AO VIVO</div><div class="l">Transmissão multicâmera</div></div>
+        <div class="stat"><div class="n">100%</div><div class="l">Edição profissional</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="mouse"></div><span>Role</span></div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section id="sobre">
+  <div class="wrap about">
+    <div class="about-text">
+      <span class="eyebrow reveal">A proposta</span>
+      <h2 class="display reveal d1">Transformamos momentos em <span class="grad-text">conteúdo profissional</span></h2>
+      <p class="reveal d2">A <b>LFS Produções</b> é uma produtora audiovisual independente que une equipamento de ponta, equipe técnica experiente e direção criativa para entregar imagens que impressionam.</p>
+      <p class="reveal d3">Do registro de um evento ao corte final de um videoclipe, cuidamos de cada etapa com obsessão por qualidade — para que a sua mensagem chegue com a força e o acabamento que ela merece.</p>
+      <p class="reveal d4">Atendemos eventos, empresas, artistas e organizações esportivas que querem se destacar com produções <b>modernas, elegantes e de alto padrão</b>.</p>
+    </div>
+    <div class="about-visual reveal d2">
+      <div class="photo"></div>
+      <div class="tag"><span class="dot"></span> Set de gravação · luz · câmera · ação</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVIÇOS ===== -->
+<section id="servicos">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow reveal">O que fazemos</span>
+      <h2 class="display reveal d1">Serviços</h2>
+      <p class="reveal d2">Soluções audiovisuais completas, do conceito à entrega final.</p>
+    </div>
+    <div class="services-grid">
+      <article class="svc reveal d1">
+        <span class="num">01</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8Z"/><path d="m16 10 5-3v10l-5-3"/><circle cx="8.5" cy="11" r="1.5"/></svg></div>
+        <h3>Gravação de palestras</h3>
+        <p>Registro profissional de palestras, congressos e eventos corporativos com múltiplas câmeras e áudio nítido.</p>
+      </article>
+      <article class="svc reveal d2">
+        <span class="num">02</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/></svg></div>
+        <h3>Transmissões ao vivo</h3>
+        <p>Lives e eventos transmitidos em tempo real com a mais alta qualidade de imagem e estabilidade de sinal.</p>
+      </article>
+      <article class="svc reveal d3">
+        <span class="num">03</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 9.5 14.5 12 12 14.5 9.5 12 12 9.5Z"/></svg></div>
+        <h3>Cobertura de jogos</h3>
+        <p>Cobertura completa de partidas e eventos esportivos, com captação dinâmica, replays e melhores momentos.</p>
+      </article>
+      <article class="svc reveal d2">
+        <span class="num">04</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h3>Videoclipes profissionais</h3>
+        <p>Produção de videoclipes do conceito à finalização — direção, captação, trilha e color grading cinematográfico.</p>
+      </article>
+      <article class="svc reveal d3">
+        <span class="num">05</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h4M2 14h4M18 10h4M18 14h4M7 6v12M17 6v12"/></svg></div>
+        <h3>Edição de vídeo</h3>
+        <p>Edição profissional, motion graphics e tratamento de cor para um resultado final impecável e pronto para publicar.</p>
+      </article>
+      <article class="svc reveal d4" style="display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,rgba(214,169,78,.14),rgba(20,20,27,.6));border-color:rgba(214,169,78,.28)">
+        <h3 style="margin-bottom:.7rem">Tem outro projeto em mente?</h3>
+        <p style="margin-bottom:1.4rem">Montamos um pacote sob medida para a sua necessidade.</p>
+        <a href="https://wa.me/5585989299602?text=Ol%C3%A1%2C%20gostaria%20de%20um%20projeto%20personalizado%20com%20a%20LFS%20Produ%C3%A7%C3%B5es." target="_blank" rel="noopener" class="btn btn-gold" style="align-self:flex-start">Falar com a equipe</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DIFERENCIAIS ===== -->
+<section id="diferenciais" class="why">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow reveal">Por que a LFS</span>
+      <h2 class="display reveal d1">Diferenciais</h2>
+      <p class="reveal d2">Qualidade técnica e cuidado criativo em cada entrega.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.9L12 3Z"/></svg></div>
+        <h4>Alta qualidade de imagem</h4>
+        <p>Captação em 4K / Full HD com lentes e iluminação profissionais.</p>
+      </div>
+      <div class="why-card reveal d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 9 4-2v10l-4-2"/></svg></div>
+        <h4>Equipamento próprio</h4>
+        <p>Câmeras, luzes e áudio de ponta — sem terceirização escondida.</p>
+      </div>
+      <div class="why-card reveal d3">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h4>Entrega ágil</h4>
+        <p>Fluxo de pós-produção organizado para prazos que você pode confiar.</p>
+      </div>
+      <div class="why-card reveal d4">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.7V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.3A7 7 0 0 0 12 2Z"/><path d="M9 22h6"/></svg></div>
+        <h4>Direção criativa</h4>
+        <p>Olhar artístico que valoriza a sua mensagem e a sua marca.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERIA ===== -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow reveal">Bastidores</span>
+      <h2 class="display reveal d1">Estúdio &amp; equipamentos</h2>
+      <p class="reveal d2">Câmeras, luzes e estrutura preparadas para produções de alto padrão.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="tile big t1 reveal d1"><div class="cap"><div class="k">Set principal</div><div class="t">Estúdio de gravação</div></div></div>
+      <div class="tile t2 reveal d2"><div class="cap"><div class="k">Captação</div><div class="t">Câmeras 4K</div></div></div>
+      <div class="tile t3 reveal d3"><div class="cap"><div class="k">Eventos</div><div class="t">Palco &amp; luz</div></div></div>
+      <div class="tile tall t4 reveal d2"><div class="cap"><div class="k">Iluminação</div><div class="t">Set de luz</div></div></div>
+      <div class="tile t5 reveal d3"><div class="cap"><div class="k">Pós-produção</div><div class="t">Edição &amp; cor</div></div></div>
+      <div class="tile t6 reveal d4"><div class="cap"><div class="k">Ao vivo</div><div class="t">Transmissão multicâmera</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<section id="contato" class="contact">
+  <div class="contact-bg"></div>
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div>
+        <span class="eyebrow">Vamos conversar</span>
+        <h2 class="display">Vamos produzir <span class="grad-text">juntos?</span></h2>
+        <p class="lead">Conte sobre o seu projeto e receba um orçamento sem compromisso. Resposta rápida pelo WhatsApp.</p>
+        <div class="contact-actions">
+          <a href="https://wa.me/5585989299602?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20LFS%20Produ%C3%A7%C3%B5es%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" class="btn btn-wa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.523 5.26l-.999 3.648 3.965-1.607z"/></svg>
+            WhatsApp
+          </a>
+          <a href="mailto:profissionalark@gmail.com?subject=Or%C3%A7amento%20-%20LFS%20Produ%C3%A7%C3%B5es" class="btn btn-ghost">Enviar e-mail</a>
+        </div>
+      </div>
+      <div class="contact-list">
+        <a class="c-item" href="https://wa.me/5585989299602" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+          <div><div class="k">WhatsApp / Telefone</div><div class="v">(85) 98929-9602</div></div>
+        </a>
+        <a class="c-item" href="mailto:profissionalark@gmail.com">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+          <div><div class="k">E-mail profissional</div><div class="v">profissionalark@gmail.com</div></div>
+        </a>
+        <div class="c-item" style="cursor:default">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg></span>
+          <div><div class="k">Atendimento</div><div class="v">LFS Produções<small>Produtora audiovisual independente</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap foot-inner">
+    <a href="#top" class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h7A2.5 2.5 0 0 1 15 7.5v9A2.5 2.5 0 0 1 12.5 19h-7A2.5 2.5 0 0 1 3 16.5v-9Z" fill="#1a1306"/><path d="m15 10 5-3v10l-5-3" fill="#1a1306"/></svg></span>
+      <span><b>LFS</b><span>Produções</span></span>
+    </a>
+    <div class="foot-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+      <a href="https://wa.me/5585989299602" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="made">© 2026 LFS Produções · Produtora audiovisual independente</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    function revealAll(){for(var i=0;i<els.length;i++){els[i].classList.add('in');}}
+    try{
+      var nav=document.getElementById('nav');
+      if(nav){
+        var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>40);};
+        onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+      }
+      var mob=document.getElementById('mobile');
+      var openBtn=document.getElementById('open');
+      var closeBtn=document.getElementById('close');
+      if(openBtn&&mob){openBtn.addEventListener('click',function(){mob.classList.add('open');});}
+      if(closeBtn&&mob){closeBtn.addEventListener('click',function(){mob.classList.remove('open');});}
+      var ml=document.querySelectorAll('.mlink');
+      for(var j=0;j<ml.length;j++){ml[j].addEventListener('click',function(){if(mob){mob.classList.remove('open');}});}
+      if('IntersectionObserver' in window){
+        var io=new IntersectionObserver(function(entries){
+          entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+        },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+        for(var k=0;k<els.length;k++){io.observe(els[k]);}
+        setTimeout(revealAll,2500);
+      }else{
+        revealAll();
+      }
+    }catch(err){
+      revealAll();
+    }
+  })();
+</script>
+</body>
+</html>
